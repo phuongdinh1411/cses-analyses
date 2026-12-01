@@ -39,7 +39,7 @@ permalink: /quick_reference/hedge_fund_swe_interviews
 
 #### Interview Process
 
-> Candidate reports differ by office and year. Older Glassdoor reports describe an online test covering **Linux/Unix + SQL + one language** instead of a pure coding OA (see the [WorldQuant prep page](/worldquant/worldquant_senior_swe_prep)). Ask your recruiter which format applies and prepare for both.
+> Candidate reports differ by office and year. Older accounts describe **Linux/Unix + SQL + one language**, while this guide records a coding-OA account. These are historical alternatives, not a confirmed combined sequence; the round counts/durations below were not re-verified during the roadmap merge. Ask the recruiter what applies. Use the [integrated six-/eight-week plan](../worldquant/worldquant_study_plan) for a shared engineering/DSA schedule and the [research/checklist page](../worldquant/worldquant_senior_swe_prep) for historical context.
 
 1. **Online Assessment (OA)** — 2–3 coding problems on HackerRank, ~90 min. LC Medium level.
 2. **Technical Phone Screen** — 1 coding problem + discussion of past projects (~45–60 min).

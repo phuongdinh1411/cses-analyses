@@ -8,7 +8,7 @@ permalink: /quick_reference/study_guide
 
 A comprehensive guide covering learning paths, pattern recognition, and interview preparation.
 
-> The phases below are a long-term (36-week) DSA path. For a fixed interview date, follow the [unified 8-week schedule](/worldquant/worldquant_study_plan#unified-8-week-schedule) instead and use this page as a reference.
+> The phases below are a long-term (36-week) DSA path. For a fixed interview date, choose the [integrated six-week platform sprint or eight-week foundation route](../worldquant/worldquant_study_plan) and use this page as a reference. Both routes share a 10-hour/week baseline across CSES and python-books; this long-term path is not extra mandatory work.
 
 ## Learning Path
 

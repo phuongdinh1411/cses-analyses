@@ -1,25 +1,27 @@
 ---
 layout: simple
-title: "WorldQuant Senior SWE — 2-Month Interview Prep Plan"
+title: "WorldQuant Senior/Lead SWE — Checklists, Research, and Tracker"
 permalink: /worldquant/worldquant_senior_swe_prep
 ---
 
-# 🏦 WorldQuant Senior SWE — 2-Month Interview Prep Plan
+# WorldQuant Senior/Lead SWE — Checklists, Research, and Tracker
 
-> **Target Role:** Senior Software Engineer @ WorldQuant  
-> **Timeline:** 8 Weeks — follow the [unified 8-week schedule](/worldquant/worldquant_study_plan#unified-8-week-schedule); this page holds the checklists, research, question bank, and tracker  
+> **Target role:** Python/backend/data-platform engineering; confirm the current description.
+>
+> **Timeline:** choose the [six-week platform sprint](worldquant_study_plan#six-week-platform-sprint) or [eight-week foundation route](worldquant_study_plan#unified-8-week-schedule). This page holds the checklists, historical research, question bank, and tracker; it does not maintain a separate schedule.
+>
 > **Start Date:** ___________  
 > **Interview Date:** ___________
 
 ---
 
-## 🔍 What WorldQuant Actually Tests
+## Preparation areas and evidence boundaries
 
-WorldQuant is a **quantitative investment management firm**. Their SWE roles sit at the intersection of **high-performance engineering + quant finance**.
+The historical notes below describe job listings recorded in November 2025 and older candidate reports, sometimes for quant-research rather than SWE roles. They were preserved during the merge, **not re-fetched or independently authenticated**. Listings can expire and interview formats vary. No table here establishes current hiring weights, rounds, architecture, or data scale.
 
-> ⚡ **Based on actual job descriptions scraped Nov 2025** — see Research Findings section below for full JD details.
+Use the [integrated engineering guide](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/README.md) for detailed knowledge and the [CSES companion plan](worldquant_study_plan) for one shared schedule. The stars below are the older author's study-emphasis notes, not measured employer weights. Reprioritize them against the current role and your gaps.
 
-| Area | Weight | My Current Level (1–5) |
+| Area | Historical study emphasis (not hiring weight) | My Current Level (1–5) |
 |---|---|---|
 | Data Structures & Algorithms | ⭐⭐⭐⭐⭐ | |
 | Python (production-grade, internals) | ⭐⭐⭐⭐⭐ | |
@@ -37,7 +39,19 @@ WorldQuant is a **quantitative investment management firm**. Their SWE roles sit
 
 ## ✅ Topic Checklists
 
-> Tick these off as the [unified schedule](/worldquant/worldquant_study_plan#unified-8-week-schedule) reaches each topic. Week numbers below refer to that schedule.
+> Tick these off as your [chosen route](worldquant_study_plan) reaches each topic. Existing week numbers below refer to the **eight-week foundation route**, not the six-week sprint. Baseline coding is 2–3 full problems/week across both repositories; daily full problems require a larger budget.
+
+### Integrated platform checkpoints (both routes)
+
+- [ ] **Storage:** explain Parquet metadata/pruning, table/catalog boundaries, snapshots, retention, and measured layout trade-offs — [Week 1 knowledge](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-01-storage-lakehouse.md).
+- [ ] **Python/memory:** trace copies/ownership, bound queues/state, choose concurrency, measure native/cgroup memory — [Week 2](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-02-python-performance.md).
+- [ ] **Correctness/ingestion:** distinguish receipt from availability, test restatements/cutoffs and sink crash windows, pin release manifests — [Week 3](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-03-ingestion-correctness.md).
+- [ ] **Distributed/global:** defend admission versus enforcement, fair scheduling, cache/version/entitlement keys, checkpoints and fenced recovery — [Week 4](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-04-distributed-global.md).
+- [ ] **Coding:** test local median/VWAP/DAG/interval/limiter/cache references; explain numerical rank/EWMA/correlation/IC contracts — [Week 5](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-05-coding.md), [CSES quant companion](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/quant-research-coding.md).
+- [ ] **Backend/operations:** request/session ownership, real-database tests, MVCC/index plans, outbox/Airflow intervals, API threats, Linux/observability — [foundation chapter](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/backend-data-foundations.md).
+- [ ] **Leadership:** two truthful architecture narratives, five STAR+L stories, incident roles, mentoring, RFCs, final mocks — [Week 6](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-06-leadership.md).
+
+These are preparation checkpoints. Proposed labs and local documentation tests are not operated-production experience.
 
 ### Python Mastery (Senior Level) — weeks 1–2
 
@@ -59,9 +73,10 @@ WorldQuant is a **quantitative investment management firm**. Their SWE roles sit
 
 ---
 
-### Data Structures & Algorithms — daily, weeks 1–8
+### Data Structures & Algorithms — weekly problems and daily recall, weeks 1–8
 
-**Target:** 1–2 problems/day (Medium focus, ≤ 25 min each) + one timed mixed set per week  
+**Target:** 2–3 full problems/week including any timed mixed set, plus brief daily invariant/mistake recall. Use 20–25-minute implementation drills for familiar patterns; learn new patterns untimed.
+
 **LeetCode lists:** Blind 75 → NeetCode 150
 
 | Topic | Status | Key Problems Solved |
@@ -88,7 +103,7 @@ WorldQuant is a **quantitative investment management firm**. Their SWE roles sit
 ### System Design (Quant-Finance Flavor) — weeks 3–6
 
 #### Core Concepts to Master (aligned with real JDs):
-- [ ] **ETL/ELT pipeline design** — this is the #1 system design topic in their JDs
+- [ ] **ETL/ELT pipeline design** — practice the role-relevant correctness and failure contracts, not an assumed topic ranking
 - [ ] **Data streaming**: Kafka, event-driven architecture, producer/consumer patterns
 - [ ] **Data orchestration**: Apache Airflow (DAGs, task dependencies, retries)
 - [ ] **Distributed systems**: CAP theorem, consistent hashing, sharding, fault tolerance
@@ -116,7 +131,7 @@ WorldQuant is a **quantitative investment management firm**. Their SWE roles sit
 
 ---
 
-### Quant Finance Fundamentals — alongside week 6 (light, 2–3 hours/week)
+### Quant Finance Fundamentals — selected reading within week 6's budget
 
 - [ ] **Alpha factors**: what they are, how they're researched (WorldQuant Brain platform)
 - [ ] **Backtesting concepts**: look-ahead bias, overfitting, Sharpe ratio, drawdown
@@ -124,7 +139,7 @@ WorldQuant is a **quantitative investment management firm**. Their SWE roles sit
 - [ ] **Time series**: stationarity, autocorrelation, rolling windows, OHLCV data
 - [ ] **Risk metrics**: VaR, beta, correlation matrices, factor models
 
-**Practice:** Explore [WorldQuant Brain Platform](https://platform.worldquant.com/) — build a few alphas.
+**Optional:** explore [WorldQuant BRAIN](https://platform.worldquant.com/) if appropriate and permitted. Do not spend the baseline lab budget on an extra platform project or publish licensed data. Synthetic rank/EWMA/IC exercises are sufficient for practicing engineering contracts.
 
 #### Quant Finance Notes:
 > _Add your notes here_
@@ -157,15 +172,9 @@ WorldQuant is a **quantitative investment management firm**. Their SWE roles sit
 
 ---
 
-## 🗂️ Weekly Study Schedule
+## Shared weekly budget
 
-```
-Mon–Wed → 1–2 DSA problems + main-track reading for the week
-Thu     → 1 DSA problem + design one full system (45 min, timed)
-Fri     → Timed mixed DSA set (2 mediums in 45 min)
-Sat     → Main-track hands-on lab / WorldQuant Brain
-Sun     → Review mistakes log + one STAR story
-```
+Follow [the companion plan's budget and priorities](worldquant_study_plan#budget-and-priorities): 3 hours engineering lab/reading, 3 design/review, 2.5 coding/mistakes, and 1.5 leadership/mock feedback. Total **10 hours/week across both repositories**. Do not add a second daily schedule here. Reduce lab scope or optional reading if only eight hours are available; keep correctness tests.
 
 ---
 
@@ -187,11 +196,11 @@ Sun     → Review mistakes log + one STAR story
 
 ## ⚡ WorldQuant-Specific Tips
 
-> All tips below are derived from **real job descriptions** (Nov 2025), not assumptions.
+> Historical interpretations of November 2025 listing notes. These are study suggestions, not independently verified current requirements or evidence of how interviews are scored.
 
 1. **"Intellectual horsepower first"** — they explicitly say this. Show depth of thinking, not just correct answers.
-2. **AI/LLM fluency is NOW required** — multiple JDs mention LLM agents, AI copilots, agentic tooling as *daily workflow*. Know how to use AI coding tools effectively.
-3. **High autonomy is tested** — they want self-directed engineers. Demonstrate ownership in behavioral answers.
+2. **AI/LLM tooling is role-dependent** — some historical listings mention agents/copilots. Confirm current expectations; prepare a safe, tested workflow rather than assuming every SWE role requires it.
+3. **Practice ownership evidence** — historical listings emphasize autonomy. Explain real decisions, constraints, outcomes, and lessons; that does not establish a specific interview round.
 4. **Python internals matter** — not just syntax. Know `asyncio`, GIL, concurrency, `mypy`, `pytest`, `FastAPI`.
 5. **ETL/data pipeline experience is central** — this is the core of the Senior SWE role.
 6. **Kafka + Airflow are nice-to-have but recurring** — study at least the concepts and use cases.
@@ -204,7 +213,7 @@ Sun     → Review mistakes log + one STAR story
 
 ## 🌐 Research Findings (from WorldQuant Official Job Listings — Nov 2025)
 
-> Sources: Scraped directly from [worldquant.com/career-listing](https://www.worldquant.com/career-listing/)
+> Historical source attribution: [worldquant.com/career-listing](https://www.worldquant.com/career-listing/), recorded as November 2025. The quotations, role classifications, URLs, and compensation below were preserved, not re-verified during this merge. Treat them as research leads; ask for the current listing.
 
 ---
 
@@ -276,7 +285,7 @@ Sun     → Review mistakes log + one STAR story
 
 ---
 
-### 📋 Key Themes Across ALL WorldQuant Tech Roles
+### Historical author's theme summary across the sampled listings
 
 | Theme | Frequency | Priority |
 |---|---|---|
@@ -305,13 +314,13 @@ Sun     → Review mistakes log + one STAR story
 
 ---
 
-### 💰 Salary Benchmark (US reference from Trading Systems role)
+### Historical compensation note (different US Trading Systems role)
 > US Base Pay: **$150,000 – $250,000 USD** (Software Engineer - Trading Systems, NY)  
 > Vietnam compensation is not published but is competitive for the local market with full benefits package.
 
 ---
 
-### 🔗 Direct Job Listing URLs (Active as of Nov 2025)
+### Historical job-listing URLs (recorded Nov 2025; current status unchecked)
 
 | Role | Location | URL |
 |---|---|---|
@@ -329,12 +338,13 @@ Sun     → Review mistakes log + one STAR story
 
 ## ❓ Interview Question Bank (Collected from Internet)
 
-> **Sources:** Glassdoor (archived 2015, 55 reviews), Wayback Machine  
-> **Note:** Glassdoor/Reddit/Blind blocked headless browsers. Questions below are from archived Glassdoor + cross-referenced with role JDs. Most reviews were for Quant Researcher; SWE-specific ones are flagged.
+> **Historical source notes:** archived Glassdoor/Wayback reports, mainly 2012–2015; many were for Quant Researcher roles. The original notes report access restrictions on Glassdoor/Reddit/Blind. These reports were not retrieved or verified during this merge. Use the questions as practice, not confirmed current SWE questions.
 
 ---
 
-### 🔁 WorldQuant Interview Process (Reported by Candidates)
+### Historical candidate-reported interview sequence (not a current process)
+
+The following is a preserved older account, not a sequence to expect for your role. Confirm online-test subjects, allowed tools/language, round count, and duration with the recruiter.
 
 ```
 Step 1: Recruiter Phone Screen (resume/skills fit, 20–30 min)
@@ -566,7 +576,7 @@ class TokenBucket:
 
 ### 🏗️ System Design Questions
 
-> Derived from JD requirements — these are the most likely topics based on what the role actually involves
+> Practice scenarios inspired by historical role themes. Volumes and architectures are hypothetical; no topic likelihood or company-scale claim is established.
 
 | # | Question | Focus Area |
 |---|---|---|
@@ -583,7 +593,7 @@ class TokenBucket:
 
 ### 🖥️ Linux / DevOps Questions
 
-> From the online test stage (Linux/Unix section is confirmed in multiple reviews)
+> Linux/Unix practice inspired by older reports; inclusion in the current online test is unconfirmed.
 
 | # | Question | Topic |
 |---|---|---|
@@ -602,7 +612,7 @@ class TokenBucket:
 
 ### 🧑‍💼 Behavioral Questions
 
-> From archived Glassdoor — behavioral is "half the phone interview"
+> Practice prompts adapted from older reports; the current behavioral format and duration are unconfirmed.
 
 | # | Question | Senior-Level Angle |
 |---|---|---|
@@ -619,7 +629,9 @@ class TokenBucket:
 
 ---
 
-### 📊 Online Test Format (Confirmed from Glassdoor Reviews)
+### Historical online-test account (not a confirmed current format)
+
+Do not combine this older Linux/SQL/language account with the hedge-fund guide's coding-OA account as if both are required stages.
 
 ```
 Section 1: Linux / Unix (command-line, file system, process management)
@@ -634,7 +646,20 @@ Format: Practical coding + multiple choice + short answer
 
 ---
 
-## 📊 Weekly Progress Tracker
+## Six-week platform progress tracker
+
+| Week | Focus | Evidence / tested contract | Coding review | Narrative / mock feedback | Blocker |
+|---|---|---|---|---|---|
+| 1 | Storage/lakehouse + SQL plans | | | | |
+| 2 | Python/memory + ownership | | | | |
+| 3 | Availability/ingestion + backfills | | | | |
+| 4 | Distributed fairness/recovery | | | | |
+| 5 | Coding + quant contracts | | | | |
+| 6 | Leadership + final loop | | | | |
+
+## Eight-week foundation progress tracker
+
+Use only the tracker matching your chosen route. Keep one [shared mistake/evidence log](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/quant-research-coding.md#8-connect-coding-to-design-and-leadership); link its artifacts rather than counting the same work twice.
 
 | Week | Focus | LeetCode Solved | Mock Interviews | Key Win | Blocker |
 |---|---|---|---|---|---|
