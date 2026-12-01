@@ -929,9 +929,9 @@ main:
 - title: WorldQuant Prep
   url: /cses-analyses/worldquant/worldquant_study_plan
   children:
-  - title: Integrated Study Plan (6 / 8 Weeks)
+  - title: Study Plan
     url: /cses-analyses/worldquant/worldquant_study_plan
-  - title: Checklists, Research & Tracker
+  - title: Senior SWE Prep
     url: /cses-analyses/worldquant/worldquant_senior_swe_prep
   - title: Maximum of Sliding Window Minimums
     url: /cses-analyses/worldquant/maximum_of_sliding_window_minimums

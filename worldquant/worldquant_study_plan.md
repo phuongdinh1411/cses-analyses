@@ -1,85 +1,64 @@
 ---
 layout: simple
-title: "WorldQuant Senior/Lead SWE — Integrated Study Plan"
+title: "WorldQuant Senior SWE — Study Plan"
 permalink: /worldquant/worldquant_study_plan
 ---
 
-# WorldQuant Senior/Lead SWE — Integrated Study Plan
+# WorldQuant Senior SWE — Study Plan
 
-**Scope:** Python/backend/data-platform preparation for quantitative-research engineering. Confirm the current role and interview format with the recruiter. This is not evidence of WorldQuant's internal architecture, scale, interview rounds, or scoring weights.
+**Role:** Senior Software Engineer at WorldQuant  
+**JD focus:** Python, distributed systems, data pipelines (ETL/streaming), PostgreSQL, Kafka, Airflow, observability  
+**Timeline:** 8 weeks
+
+---
 
 ## In 60 seconds
 
-- **One curriculum, two repositories.** [python-books integrated guide](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/README.md) owns engineering explanations and runnable references. CSES owns its fourteen problem analyses, pattern/design resources, historical research, question bank, and tracker.
-- **Choose one route:** six-week platform sprint for strong foundations, or eight-week backend foundation route. They are alternatives, not fourteen mandatory weeks.
-- **Baseline:** 10 hours/week, including 2–3 full coding problems total. Daily recall is useful; daily full problems require a larger budget.
-- [Senior SWE Prep](worldquant_senior_swe_prep) preserves the checklists and historical research. Keep one mistake/evidence log across both repositories.
-
-## Six-week platform sprint
-
-| Week | Engineering knowledge (python-books) | Selected CSES practice | Design/deliverable |
-|---|---|---|---|
-| 1 | [Storage/lakehouse](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-01-storage-lakehouse.md): Parquet, Iceberg/Delta, layouts, SQL plans | [Counting Pairs](counting_pairs), [Degree](degree_of_an_array) | [Object storage](../system_design/design-s3-object-storage); layout benchmark + memo |
-| 2 | [Python performance](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-02-python-performance.md): buffers, bounded queues, profiling, request/session ownership | [Sliding Minimum](sliding_window_minimum), [Maximum of Minimums](maximum_of_sliding_window_minimums), [Rolling Rank](rolling_rank_in_a_sliding_window) | Bounded pipeline + measured memory; ownership tests |
-| 3 | [Ingestion/correctness](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-03-ingestion-correctness.md): availability, revisions, manifests, idempotency, quality; outbox/Airflow | [Consecutive-Increasing Path](longest_consecutive_increasing_path_in_a_grid), [Biological Hazards](biological_hazards), [Binary Partition](three_way_equal_value_partition) | [Data pipeline](../system_design/design-data-pipeline), [message queue](../system_design/design-message-queue); cutoff/crash tests |
-| 4 | [Distributed/global](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-04-distributed-global.md): fairness, isolation, reproducibility, replication/fencing | [Top-K Portfolio](top_k_portfolio_selection_with_stability_constraint), [Minimum Swaps](minimum_swaps_to_sort_by_popularity) | Scheduler/recovery memo; [observability](../system_design/design-observability-platform) |
-| 5 | [Coding references](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-05-coding.md) + [quant contracts](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/quant-research-coding.md) | Choose 2–3 from [Rank Transform](cross_sectional_rank_transform), [EWMA](online_ewma_mean_and_variance), [Correlation](rolling_correlation_with_missing_values), [IC](rolling_information_coefficient_at_scale) | Tested invariants, numerical oracles, timed explanation |
-| 6 | [Leadership](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/week-06-leadership.md): incidents, mentoring, RFCs, mocks | Re-solve failed problems; mixed mocks count toward the weekly total | Two architecture narratives, five STAR+L stories, final mock loop |
-
-All fourteen analyses are mapped above; the table is a menu, not a requirement to solve every listed problem each week. The [quant-coding companion](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/quant-research-coding.md) adds contracts and numerical reasoning without copying implementations. Choose the smallest falsifiable lab rather than implementing every proposed experiment.
+- **One schedule, two repos.** The main track is the [python-books eight-week route](https://github.com/phuongdinh1411/python-books#eight-week-route) (Python → SQL → Kafka → ETL → financial system design → security → mocks). This repo supplies the **daily DSA track** and the system-design pages.
+- **Daily rhythm:** 60–90 min main track + 1–2 DSA problems (≤ 25 min each) + 10 min reviewing yesterday's mistakes.
+- **This page** holds the topic notes for each track. [WorldQuant Senior SWE Prep](/worldquant/worldquant_senior_swe_prep) holds the job research, question bank, and progress tracker.
 
 ## Unified 8-week schedule
 
-This retains the existing anchor and matches the [python-books eight-week route](https://github.com/phuongdinh1411/python-books#eight-week-route). The [integrated guide's checkpoint table](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/README.md#integrated-foundation-route-checkpoints) maps these weeks to platform depth. Advanced checkpoints replace optional work; they are not extra labs added without a budget.
-
-| Week | Main track (python-books) | CSES practice menu (2–3/week) | System design (this repo) |
+| Week | Main track (python-books) | DSA track (this repo, daily) | System design (this repo) |
 |---|---|---|---|
-| 1 | Python internals + asyncio | Arrays, hashing, two pointers; [Counting Pairs](counting_pairs), [Degree of an Array](degree_of_an_array) | — |
-| 2 | FastAPI + async SQLAlchemy + pytest | Sliding window + monotonic deque; [Sliding Window Minimum](sliding_window_minimum), [Rolling Rank](rolling_rank_in_a_sliding_window) | — |
-| 3 | SQL + PostgreSQL | Binary search on answer, heaps; [Top-K Portfolio](top_k_portfolio_selection_with_stability_constraint) | [Key-value store](../system_design/design-key-value-store) |
-| 4 | Kafka + idempotent ingestion | Graphs (BFS/DFS, union-find, topological sort); [Consecutive-Increasing Path](longest_consecutive_increasing_path_in_a_grid) | [Message queue](../system_design/design-message-queue) |
-| 5 | ETL/Airflow + quality gates/backfills | DP (knapsack, intervals); **separate sweep:** [Biological Hazards](biological_hazards); [Binary Partition](three_way_equal_value_partition) | [Data pipeline](../system_design/design-data-pipeline) |
-| 6 | Financial data/platform design | Quant streaming stats; [Rank Transform](cross_sectional_rank_transform); [Online EWMA](online_ewma_mean_and_variance), [Rolling Correlation](rolling_correlation_with_missing_values), [Rolling IC](rolling_information_coefficient_at_scale) | [Payment system](../system_design/design-payment-system), [Observability](../system_design/design-observability-platform) |
-| 7 | Network/security + low-level design | Segment/Fenwick tree follow-ups; [Min Swaps](minimum_swaps_to_sort_by_popularity) | Low-level design pages below |
+| 1 | Python internals + asyncio | Arrays, hashing, two pointers; [Counting Pairs](/worldquant/counting_pairs), [Degree of an Array](/worldquant/degree_of_an_array) | — |
+| 2 | FastAPI + async SQLAlchemy + pytest | Sliding window + monotonic deque; [Sliding Window Minimum](/worldquant/sliding_window_minimum), [Rolling Rank](/worldquant/rolling_rank_in_a_sliding_window) | — |
+| 3 | SQL + PostgreSQL | Binary search on answer, heaps; [Top-K Portfolio](/worldquant/top_k_portfolio_selection_with_stability_constraint) | [Key-value store](/system_design/design-key-value-store) |
+| 4 | Kafka + idempotent ingestion | Graphs (BFS/DFS, union-find, topological sort); [Longest Increasing Path](/worldquant/longest_consecutive_increasing_path_in_a_grid) | [Message queue](/system_design/design-message-queue) |
+| 5 | ETL/Airflow + backfills | DP (knapsack, intervals); [Biological Hazards](/worldquant/biological_hazards) | [Data pipeline](/system_design/design-data-pipeline) |
+| 6 | Financial system design | Quant-flavoured streaming stats; [Online EWMA](/worldquant/online_ewma_mean_and_variance), [Rolling Correlation](/worldquant/rolling_correlation_with_missing_values), [Rolling IC](/worldquant/rolling_information_coefficient_at_scale) | [Payment system](/system_design/design-payment-system), [Observability](/system_design/design-observability-platform) |
+| 7 | Network/security + low-level design | Segment/Fenwick tree; [Cross-Sectional Rank](/worldquant/cross_sectional_rank_transform), [Min Swaps](/worldquant/minimum_swaps_to_sort_by_popularity) | Low-level design pages below |
 | 8 | Mocks + behavioral | Timed mixed sets: 2 mediums in 45 min | Timed 45-min mocks (topics below) |
 
 ---
 
-## Budget and priorities
+## Priority Stack
 
-| Activity | Hours/week | Output |
-|---|---:|---|
-| Engineering lab + reading | 3.0 | Small measured experiment or foundation-service increment |
-| System design + review | 3.0 | Design, failure analysis, or recovery memo |
-| Coding + mistake review | 2.5 | 2–3 full problems including mixed sets; short recall |
-| Leadership + mock feedback | 1.5 | Evidence-backed story/narrative iteration |
-| **Total** | **10.0** | Shared across both repositories |
+If time is limited, study in this order — each row is a bigger differentiator than the one below it for this specific role:
 
-At eight hours, reduce experiment size and optional reading, not correctness tests. The former daily 60–90-minute main track plus 1–2 full problems is a higher-time-budget option, not this baseline.
-
-- **Must:** Python ownership/concurrency, SQL, availability-aware correctness, idempotency, bounded state, algorithm invariants, recovery, truthful leadership evidence.
-- **Should:** role-relevant API framework, orchestration, observability, schema contracts, storage mechanics, caching, admission control.
-- **Later/conditional:** several distributed frameworks, advanced trees, full multi-region deployment, C++/kdb+, extensive AI tooling unless the current role requires them.
-
-These are study priorities, not employer weights. Historical framework nice-to-haves should not automatically outrank language/system fundamentals. Lakehouse/catalog depth matters more for platform work than API-focused backend work.
-
-The merged [backend/SQL/orchestration/security chapter](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/backend-data-foundations.md) supplies deeper knowledge for this older route: MVCC/index qualifications, API ownership/tests, outbox, Airflow intervals, Linux/observability, and conditional AI/finance preparation.
+| Priority | Topic | Why |
+|----------|-------|-----|
+| 1 | Python asyncio + FastAPI + SQLAlchemy | Biggest gap most candidates have; directly listed |
+| 2 | Data pipeline HLD (Kafka + ETL/Airflow) | Most role-specific; WorldQuant runs massive data pipelines |
+| 3 | PostgreSQL internals + SQL optimization | Directly tested; financial data is relational |
+| 4 | Distributed systems (fault tolerance, exactly-once) | "Design distributed, scalable, fault-tolerant systems" |
+| 5 | DSA mediums at speed | Table stakes — likely covered, needs speed drilling |
+| 6 | Observability (OpenTelemetry / Grafana / ELK) | Nice-to-have but easy 30-minute win |
 
 ---
 
-## DSA Track (both routes)
+## DSA Track (daily, weeks 1–8)
 
-**Goal:** explain the invariant, implement correctly, test counterexamples, and defend actual complexity. Learn new patterns untimed; use 20–25-minute implementation drills for familiar ones, not a promise to solve any medium that fast.
-
-The targets below are a longer-term problem menu, not additions to the 2–3-per-week budget. Section week numbers below refer to the eight-week foundation route.
+**Goal:** Solve any LeetCode medium in ≤ 20–25 minutes. Focus on speed and correctness, not new concepts.
 
 | Topic | Resource | Target |
 |-------|----------|--------|
-| Graphs (BFS/DFS/Dijkstra/Union-Find) | [`pattern/Graph.md`](../pattern/graph) | 5 medium problems |
-| DP (knapsack, intervals, bitmask) | [`pattern/DP.md`](../pattern/dp), [`KnapsackDP`](../pattern/knapsack-dp-youknowwho) | 5 medium problems |
-| Binary search on answer | [`pattern/BinarySearch.md`](../pattern/binary-search) | 3 problems |
-| Heaps / Priority queues | [`pattern/Heap.md`](../pattern/heap) | 3 problems |
-| Segment tree / Fenwick tree | [`pattern/SegmentTree.md`](../pattern/segment-tree), [`FenwickTree.md`](../pattern/fenwick-tree) | 2 problems each |
+| Graphs (BFS/DFS/Dijkstra/Union-Find) | [`pattern/Graph.md`](/pattern/graph) | 5 medium problems |
+| DP (knapsack, intervals, bitmask) | [`pattern/DP.md`](/pattern/dp), [`KnapsackDP`](/pattern/knapsack-dp-youknowwho) | 5 medium problems |
+| Binary search on answer | [`pattern/BinarySearch.md`](/pattern/binary-search) | 3 problems |
+| Heaps / Priority queues | [`pattern/Heap.md`](/pattern/heap) | 3 problems |
+| Segment tree / Fenwick tree | [`pattern/SegmentTree.md`](/pattern/segment-tree), [`FenwickTree.md`](/pattern/fenwick-tree) | 2 problems each |
 
 ### Recommended LeetCode Problems
 
@@ -100,17 +79,17 @@ Heap:      215 (Kth Largest), 295 (Median from Stream)
 
 | Topic | Resource | Gap to fill |
 |-------|----------|-------------|
-| Message queues / event streaming | [`design-message-queue.md`](../system_design/design-message-queue) | Add Kafka internals: partitions, consumer groups, offset management |
-| Key-value store / caching | [`design-key-value-store.md`](../system_design/design-key-value-store) | Add Redis pub/sub, eviction policies (LRU vs LFU) |
-| Distributed object storage | [`design-s3-object-storage.md`](../system_design/design-s3-object-storage) | Review consistent hashing |
-| Payment / financial systems | [`design-payment-system.md`](../system_design/design-payment-system) | Distinguish delivery from unique business effects; define the sink transaction scope |
+| Message queues / event streaming | [`design-message-queue.md`](/system_design/design-message-queue) | Add Kafka internals: partitions, consumer groups, offset management |
+| Key-value store / caching | [`design-key-value-store.md`](/system_design/design-key-value-store) | Add Redis pub/sub, eviction policies (LRU vs LFU) |
+| Distributed object storage | [`design-s3-object-storage.md`](/system_design/design-s3-object-storage) | Review consistent hashing |
+| Payment / financial systems | [`design-payment-system.md`](/system_design/design-payment-system) | Emphasize idempotency, exactly-once delivery |
 
-### Role-relevant practice guides
+### WorldQuant-specific guides
 
-| Guide | Practice focus |
+| Guide | Why it matters for WorldQuant |
 |-------|-------------------------------|
-| [`design-data-pipeline.md`](../system_design/design-data-pipeline) | Generic scaffold; add availability, revisions, publication gates, and crash protocols |
-| [`design-observability-platform.md`](../system_design/design-observability-platform) | Add freshness/correction SLIs and incident evidence, not only tool names |
+| [`design-data-pipeline.md`](/system_design/design-data-pipeline) | WorldQuant runs large-scale financial data pipelines; this is likely to come up |
+| [`design-observability-platform.md`](/system_design/design-observability-platform) | OpenTelemetry/Grafana/ELK are explicitly listed in the JD |
 
 ### System design interview framework (40-minute timeline)
 
@@ -134,17 +113,16 @@ Heap:      215 (Kth Largest), 295 (Median from Stream)
 # sketch: fetch() and aiohttp are assumed
 import asyncio
 
-# One event-loop thread advances one task at a time cooperatively.
-# Local-file operations may block; async def does not offload them.
-# GIL-enabled pure-Python CPU work often needs processes; native kernels may release the GIL.
-# This sketch creates all tasks up front; it is NOT bounded-memory ingestion.
+# Event loop runs ONE coroutine at a time — no parallelism, only concurrency
+# Use asyncio when: I/O-bound work (DB, HTTP, file reads)
+# Use multiprocessing when: CPU-bound work (number crunching)
 
 async def fetch_all(urls: list[str]) -> list[str]:
     async with aiohttp.ClientSession() as session:
         # gather() fires all coroutines concurrently, waits for all
         return await asyncio.gather(*[fetch(session, url) for url in urls])
 
-# TaskGroup (Python 3.11+) — cancels siblings on non-cancellation failure
+# TaskGroup (Python 3.11+) — cancels siblings on first failure
 async def safe_fetch_all(session, urls: list[str]) -> list[str]:
     async with asyncio.TaskGroup() as tg:
         tasks = [tg.create_task(fetch(session, url)) for url in urls]
@@ -155,7 +133,7 @@ async def safe_fetch_all(session, urls: list[str]) -> list[str]:
 |---------|-----------|
 | Event loop | Single-threaded; runs coroutines cooperatively via `await` yield points |
 | `gather()` vs `wait()` | `gather` raises the first error but does **not** cancel the other awaitables (or collects errors with `return_exceptions=True`); `wait` returns `(done, pending)` sets so you handle partial results |
-| `TaskGroup` | Non-cancellation child failure cancels siblings; failures are grouped, with special handling for KeyboardInterrupt/SystemExit (Python 3.11+) |
+| `TaskGroup` | Structured concurrency (Python 3.11+): cancels siblings on first failure and raises an `ExceptionGroup`; preferred over bare `gather` |
 | GIL impact | asyncio overlaps I/O waits on one thread, so the GIL is not the bottleneck; for CPU work use `ProcessPoolExecutor` |
 | Blocking-call pitfall | Blocking code inside `async def` stalls every coroutine; use an async library, or offload with `asyncio.to_thread` / `run_in_executor` |
 
@@ -205,8 +183,6 @@ stmt = insert(User).values(**data).on_conflict_do_update(
 
 ### pytest patterns
 
-**Incomplete test sketch:** fixture rollback does not undo commits already made by the application. Use and verify a disposable database/schema, explicit cleanup, or correctly configured external-transaction/savepoint isolation for commit-capable integration tests. The example below is not proof of isolation.
-
 ```python
 # sketch: needs pytest-asyncio (asyncio_mode = "auto") or @pytest.mark.anyio
 import pytest
@@ -216,7 +192,7 @@ from httpx import AsyncClient
 async def db_session():
     async with async_session() as session:
         yield session
-        await session.rollback()  # only rolls back a still-active transaction
+        await session.rollback()  # clean state between tests
 
 @pytest.mark.parametrize("email,valid", [
     ("a@b.com", True),
@@ -235,10 +211,10 @@ async def test_get_user(client: AsyncClient):
 
 | Question | Answer |
 |----------|--------|
-| What is the GIL? | On GIL-enabled CPython, one thread at a time executes Python bytecode; native code may release it. Optional free-threaded builds from 3.13 need separate compatibility/synchronization analysis. |
+| What is the GIL? | Global Interpreter Lock — only one thread runs Python bytecode at a time |
 | When does asyncio help? | I/O-bound: DB, HTTP, file. Not CPU-bound. |
 | `threading` vs `asyncio` | threading for legacy blocking libs; asyncio for modern async-native code |
-| `__slots__` | Can remove an instance dictionary if the inheritance hierarchy permits; measure memory rather than assuming universal savings |
+| `__slots__` | Replaces the per-instance `__dict__` with fixed slots — saves memory when you have many small instances; measure with `tracemalloc` |
 | Descriptor protocol | How `@property`, `@classmethod` work — `__get__/__set__/__delete__` |
 | `functools.cache` vs `lru_cache` | `cache` = unbounded `lru_cache`; use `lru_cache(maxsize=N)` for bounded caching |
 
@@ -246,7 +222,7 @@ async def test_get_user(client: AsyncClient):
 
 ## Data Pipelines & Databases (main track weeks 3–5)
 
-**Goal:** Design, build, and diagnose the synthetic practice pipeline. The integrated [foundation chapter](https://github.com/phuongdinh1411/python-books/blob/main/worldquant-prep/backend-data-foundations.md) provides fuller correctness/ownership contracts; the older snippets below remain incomplete teaching sketches.
+**Goal:** Design, build, and diagnose production data pipelines — the core of WorldQuant's engineering work.
 
 ### PostgreSQL internals
 
@@ -254,22 +230,22 @@ async def test_get_user(client: AsyncClient):
 |-------|-------------|
 | `EXPLAIN ANALYZE` | Read the query plan: Seq Scan vs Index Scan, actual vs estimated rows, buffers |
 | Index types | B-tree (default, range/equality), GIN (full-text, JSONB), partial index (`WHERE active = true`) |
-| MVCC | Read Committed snapshots are per statement; Repeatable Read uses a transaction snapshot. Long readers can hold back cleanup. |
-| `VACUUM ANALYZE` | VACUUM makes dead-tuple space reusable when safe; ANALYZE updates statistics. Ordinary VACUUM generally does not shrink the whole file. |
+| MVCC | Each transaction sees a snapshot; old row versions accumulate until VACUUM runs |
+| `VACUUM ANALYZE` | Reclaims dead tuple space; updates planner statistics — run after bulk loads |
 | Window functions | `ROW_NUMBER()`, `LAG()`, `LEAD()`, `SUM() OVER (PARTITION BY ...)` — essential for financial data |
 
 ### SQL optimization checklist
 
 ```sql
--- 1. INCLUDE can support index-only scans; visibility may still require heap reads.
+-- 1. Use covering index (include all SELECTed columns)
 CREATE INDEX idx_orders_user ON orders(user_id) INCLUDE (amount, created_at);
 
--- 2. Prefer sargable ranges when appropriate; expression indexes can support functions.
+-- 2. Avoid function on indexed column (prevents index use)
 -- BAD:  WHERE DATE(created_at) = '2024-01-01'
 -- GOOD: WHERE created_at >= '2024-01-01' AND created_at < '2024-01-02'
 
--- 3. Eligible side-effect-free CTEs may be folded; multiple references and explicit
--- MATERIALIZED / NOT MATERIALIZED affect behavior. Verify the actual plan.
+-- 3. Use CTEs for readability; use subqueries for performance when CTE is materialized
+-- PostgreSQL 12+: CTEs are inlined by default (MATERIALIZED to force old behavior)
 
 -- 4. Upsert with ON CONFLICT
 INSERT INTO prices (symbol, date, close)
@@ -300,11 +276,9 @@ Delivery semantics:
 | `acks=all` | Producer waits for all in-sync replicas to acknowledge |
 | `enable.idempotence=true` | Deduplicates retried producer sends |
 | `isolation.level=read_committed` | Consumer only reads committed transactions |
-| `auto.offset.reset=earliest` | Without a valid committed offset, start from earliest retained data; does not rewind valid existing offsets |
+| `auto.offset.reset=earliest` | New consumer group starts from beginning of topic |
 
 ### Airflow DAG patterns
-
-**Legacy/version-dependent sketch:** pin Airflow and check its import paths. Pass immutable object/manifest IDs through XCom for bulk data, not full row lists. Use explicit data intervals, timezone-aware dates, rerun-safe writes, bounded backfills, and publication gates. This block has not been deployed or tested.
 
 ```python
 # sketch: fetch_from_source_api, normalize, upsert_to_postgres are assumed
@@ -340,7 +314,7 @@ prices_pipeline()
 |---------|---------|
 | `@task` decorator (TaskFlow API) | Clean Python tasks with automatic XCom passing |
 | Sensor operators | Wait for file/DB condition before proceeding |
-| `depends_on_past=True` | Dependency on the previous task instance under the installed version's rules; not a cross-DAG quality guarantee |
+| `depends_on_past=True` | A task instance runs only if the same task succeeded in the previous run |
 | External task sensor | Cross-DAG dependencies |
 
 ### Batch vs streaming decision matrix
@@ -363,9 +337,9 @@ prices_pipeline()
 
 | Resource | Focus for WorldQuant |
 |----------|---------------------|
-| [`digital-wallet-service.md`](../low_level_design/digital-wallet-service) | Idempotency keys, double-spend prevention, audit log |
-| [`logging-framework.md`](../low_level_design/logging-framework) | Observer pattern, structured logging, async log buffers |
-| [`lru-cache.md`](../low_level_design/lru-cache) | Thread safety with `asyncio.Lock`, TTL-based expiration |
+| [`digital-wallet-service.md`](/low_level_design/digital-wallet-service) | Idempotency keys, double-spend prevention, audit log |
+| [`logging-framework.md`](/low_level_design/logging-framework) | Observer pattern, structured logging, async log buffers |
+| [`lru-cache.md`](/low_level_design/lru-cache) | Thread safety with `asyncio.Lock`, TTL-based expiration |
 
 ### Design patterns for financial software
 
@@ -376,11 +350,9 @@ prices_pipeline()
 | **Observer** | React to state changes | Publish P&L updates to multiple consumers |
 | **Circuit Breaker** | Protect against cascading failures | Stop calling a failing downstream API |
 | **Saga** | Distributed transactions without 2PC | Multi-service trade settlement |
-| **Outbox** | Reliable event publishing | Atomically write business + outbox rows in one DB transaction; relay to Kafka later with duplicate-safe consumption |
+| **Outbox** | Reliable event publishing | Write event to DB + publish to Kafka atomically |
 
 ### Circuit breaker implementation sketch
-
-**Incomplete concurrency model:** no limit on half-open probes or protection against stale concurrent successes resetting newly opened state. Failure classification, validation, and cancellation policy are also missing. Discuss the state machine; do not treat it as production-ready code.
 
 ```python
 import time
@@ -425,7 +397,7 @@ class CircuitBreaker:
 
 ## Mock Interviews & Behavioral (week 8)
 
-### System design mock topics (practice scenarios, not confirmed rounds)
+### System design mock topics (most likely for WorldQuant)
 
 1. **Design a real-time market data pipeline** — Kafka ingestion → normalization → time-series DB → API
 2. **Design a backtesting platform** — historical data retrieval, parallel simulation, result storage
@@ -453,6 +425,6 @@ class CircuitBreaker:
 
 | Page | Status | Why |
 |------|--------|-----|
-| [`system_design/design-data-pipeline.md`](../system_design/design-data-pipeline) | ✅ Created | Core WorldQuant use case |
-| [`pattern/AsyncPython.md`](../pattern/async-python) | ✅ Created | Senior Python differentiator |
-| [`system_design/design-observability-platform.md`](../system_design/design-observability-platform) | ✅ Created | OpenTelemetry/Grafana/ELK from JD |
+| [`system_design/design-data-pipeline.md`](/system_design/design-data-pipeline) | ✅ Created | Core WorldQuant use case |
+| [`pattern/AsyncPython.md`](/pattern/async-python) | ✅ Created | Senior Python differentiator |
+| [`system_design/design-observability-platform.md`](/system_design/design-observability-platform) | ✅ Created | OpenTelemetry/Grafana/ELK from JD |

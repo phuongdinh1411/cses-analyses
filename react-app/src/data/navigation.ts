@@ -585,8 +585,8 @@ export const navigationData: NavItem[] = [
     title: "WorldQuant Prep",
     url: "/worldquant",
     children: [
-      { title: "Integrated Study Plan (6 / 8 Weeks)", url: "/worldquant/worldquant_study_plan" },
-      { title: "Checklists, Research & Tracker", url: "/worldquant/worldquant_senior_swe_prep" },
+      { title: "Study Plan", url: "/worldquant/worldquant_study_plan" },
+      { title: "Senior SWE Prep", url: "/worldquant/worldquant_senior_swe_prep" },
       { title: "Maximum of Sliding Window Minimums", url: "/worldquant/maximum_of_sliding_window_minimums" },
       { title: "Minimum Swaps to Sort by Popularity", url: "/worldquant/minimum_swaps_to_sort_by_popularity" },
       { title: "Biological Hazards", url: "/worldquant/biological_hazards" },
