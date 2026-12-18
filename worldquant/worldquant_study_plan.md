@@ -426,5 +426,6 @@ class CircuitBreaker:
 | Page | Status | Why |
 |------|--------|-----|
 | [`system_design/design-data-pipeline.md`](/system_design/design-data-pipeline) | ✅ Created | Core WorldQuant use case |
+| [`worldquant/terview_question_bank.md`](/worldquant/terview_question_bank) | ✅ Created | 12 reported WorldQuant questions (Terview) with 9 full coding write-ups |
 | [`pattern/AsyncPython.md`](/pattern/async-python) | ✅ Created | Senior Python differentiator |
 | [`system_design/design-observability-platform.md`](/system_design/design-observability-platform) | ✅ Created | OpenTelemetry/Grafana/ELK from JD |

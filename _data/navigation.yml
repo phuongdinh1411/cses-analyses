@@ -933,6 +933,26 @@ main:
     url: /cses-analyses/worldquant/worldquant_study_plan
   - title: Senior SWE Prep
     url: /cses-analyses/worldquant/worldquant_senior_swe_prep
+  - title: "Terview Question Bank (12)"
+    url: /cses-analyses/worldquant/terview_question_bank
+  - title: "Meeting Rooms II"
+    url: /cses-analyses/worldquant/meeting_rooms_ii
+  - title: "Find Median from Data Stream"
+    url: /cses-analyses/worldquant/find_median_from_data_stream
+  - title: "Minimum Number of Visited Cells in a Grid"
+    url: /cses-analyses/worldquant/minimum_number_of_visited_cells_in_a_grid
+  - title: "Regular Expression Matching"
+    url: /cses-analyses/worldquant/regular_expression_matching
+  - title: "Optimal Portfolio Allocation with Transaction Costs"
+    url: /cses-analyses/worldquant/optimal_portfolio_allocation_with_transaction_costs
+  - title: "Conditional Probability of Market Events"
+    url: /cses-analyses/worldquant/conditional_probability_of_market_events
+  - title: "Real-time Top-K Asset Returns Stream"
+    url: /cses-analyses/worldquant/realtime_top_k_asset_returns_stream
+  - title: "Expected Value of Portfolio Return"
+    url: /cses-analyses/worldquant/expected_value_of_portfolio_return
+  - title: "Code Review: Buggy Rolling Correlation"
+    url: /cses-analyses/worldquant/code_review_rolling_correlation
   - title: Maximum of Sliding Window Minimums
     url: /cses-analyses/worldquant/maximum_of_sliding_window_minimums
   - title: Minimum Swaps to Sort by Popularity

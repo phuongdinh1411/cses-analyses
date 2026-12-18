@@ -329,6 +329,8 @@ Sun     → Review mistakes log + one STAR story
 
 ## ❓ Interview Question Bank (Collected from Internet)
 
+> **Latest list (Terview, 12 questions):** see [WorldQuant Question Bank (Terview)](/worldquant/terview_question_bank). It has full reconstructed problem statements and verified solutions for Meeting Rooms II, Find Median from Data Stream, Minimum Visited Cells in a Grid, Regex Matching, Portfolio Allocation with Transaction Costs, Conditional Probability, the Top-K Returns Stream, Expected Value/Variance, and the Rolling-Correlation code review.
+
 > **Sources:** Glassdoor (archived 2015, 55 reviews), Wayback Machine  
 > **Note:** Glassdoor/Reddit/Blind blocked headless browsers. Questions below are from archived Glassdoor + cross-referenced with role JDs. Most reviews were for Quant Researcher; SWE-specific ones are flagged.
 
